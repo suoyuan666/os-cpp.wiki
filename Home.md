@@ -10,3 +10,5 @@ Welcome to the os-cpp wiki!
 ## 项目结构
 
 kernel 存放内核相关代码，mkfs 存放硬盘镜像文件构建的相关资源，ulibc++ 是一个小小小小小型 C++ 标准库，utils 是各种用户程序
+
+- [内核模块讲解](https://github.com/suoyuan666/os-cpp/wiki/Kernel)
