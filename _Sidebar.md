@@ -1,1 +1,4 @@
-test
+- [主页](https://github.com/suoyuan666/os-cpp/wiki)
+- [内核部分](https://github.com/suoyuan666/os-cpp/wiki/Kernel)
+  - 架构相关
+    - [RISC-V](https://github.com/suoyuan666/os-cpp/wiki/risc%E2%80%90v-%E9%83%A8%E5%88%86%E8%AE%B2%E8%A7%A3)
