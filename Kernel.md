@@ -1,23 +1,18 @@
 # Kernel
 
-目前只有内核还有点东西（有一个输出形式的测试）
+目前只有内核的初始化工作都没有完成
 
 ```cpp
 #define UART0_BASE 0x10000000
 
 __attribute__((aligned(16))) char stack0[4096];
 
-extern "C" void main() {
-  char str[24] = "test for start kernel\n";
-  for (const auto& val : str) {
-    *(volatile char*)UART0_BASE = val;
-  }
-  while (true) {
-  };
+extern "C" void start() {
+  ...
 }
 ```
 
-这里 `extern "C"` 为了防止编译时使用 C++ 的符号修饰从而导致我的 start.s 的 `call main` 不起作用
+这里 `extern "C"` 为了防止编译时使用 C++ 的符号修饰从而导致我的 start.s 的 `call start` 不起作用，我省略了函数内部的工作，这部分会在 RISC-V 的讲解部分中说到
 
 ```asm
 .section .text
@@ -26,12 +21,12 @@ _start:
     la sp, stack0
     li a0, 4096
     add sp, sp, a0
-    call main
+    call start
 spin:
     j spin
 ```
 
-start.s 没什么东西，初始化了一个栈空间（初始化 sp 寄存器）之后就正常调用 main 函数
+start.s 没什么东西，初始化了一个栈空间（初始化 sp 寄存器）之后就正常调用 `start` 函数
 
 链接时需要指定内核的入口是 `_start`，我通过链接脚本实现这一点（链接器本身有选项可以支持这一点）
 
@@ -71,3 +66,5 @@ SECTIONS {
   PROVIDE(end = .);
 }
 ```
+
+`start` 执行后会跳转到 `main` 函数开始执行，并且此时 CPU 的运行模式也从 machine 到了 supervisor，开始做内核应该做的初始化工作了，不过目前只有 uart 的
