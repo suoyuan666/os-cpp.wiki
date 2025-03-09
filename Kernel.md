@@ -67,4 +67,48 @@ SECTIONS {
 }
 ```
 
-`start` 执行后会跳转到 `main` 函数开始执行，并且此时 CPU 的运行模式也从 machine 到了 supervisor，开始做内核应该做的初始化工作了，不过目前只有 uart 的
+## 初始化
+
+`start` 执行后会跳转到 `main` 函数开始执行，并且此时 CPU 的运行模式也从 machine 到了 supervisor，开始做内核应该做的初始化工作了，也就是 `main` 函数的工作
+
+```cpp
+auto main() -> void {
+  if (proc::cpuid() == 0) {
+    console::init();
+    fmt::print("\n");
+    fmt::print_log(fmt::log_level::INFO, "console init successful\n");
+    vm::kinit();
+    vm::init();
+    vm::inithart();
+    fmt::print_log(fmt::log_level::INFO, "vm init successful\n");
+    proc::init();
+    fmt::print_log(fmt::log_level::INFO, "proc init successful\n");
+    trap::init();
+    trap::inithart();
+    fmt::print_log(fmt::log_level::INFO, "trap init successful\n");
+    plic::init();
+    plic::inithart();
+    fmt::print_log(fmt::log_level::INFO, "plic init successful\n");
+    bio::init();
+    fs::iinit();
+    file::init();
+    fmt::print_log(fmt::log_level::INFO, "file system init successful\n");
+    virtio_disk::init();
+    fmt::print_log(fmt::log_level::INFO, "disk init successful\n");
+    proc::user_init();
+    __sync_synchronize();
+    started = true;
+  } else {
+    while (started == false);
+    __sync_synchronize();
+    fmt::print("hart {} starting\n", proc::cpuid());
+    vm::inithart();
+    trap::inithart();
+    plic::inithart();
+  }
+
+  proc::scheduler();
+}
+```
+
+在模块初始化之后就会调用 `proc::scheduler()`，这是进程调度器，由于在进程模块初始化的时候，就已经设定好了一个进程，所以调度器会直接开始执行该进程。
