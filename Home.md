@@ -9,7 +9,43 @@ Welcome to the os-cpp wiki!
 
 ## 项目结构
 
-kernel 存放内核相关代码，mkfs 存放硬盘镜像文件构建的相关资源，ulibc++ 是一个小型 C++ 标准库，utils 是各种用户程序
+```txt
+.
+├── CMakeLists.txt
+├── kernel/
+├── LICENSE
+├── Makefile
+├── mkfs
+│   ├── CMakeLists.txt
+│   └── mkfs.cpp
+├── README.md
+├── ulibc
+│   ├── arch/
+│   ├── CMakeLists.txt
+│   ├── crt/
+│   ├── include/
+│   ├── obj/
+│   └── src/
+├── ulibc++
+│   ├── CMakeLists.txt
+│   ├── include/
+│   └── src/
+└── utils/
+```
 
-- [内核讲解](https://github.com/suoyuan666/os-cpp/wiki/Kernel)
-- [libc++ 讲解](https://github.com/suoyuan666/os-cpp/wiki/ulibcxx)
+其中，
+
+- kernel
+  - 存放内核部分的代码
+- mkfs
+  - 用于生成系统运行所需的硬盘镜像
+- ulibc++
+  - C++ 标准库部分，目前的实现没有什么进展
+- ulibc
+  - include 是 C 标准库中用于让用户程序 include 的头文件
+  - src 是 C 标准库的具体实现
+  - crt 是 C 程序运行时的实现
+  - arch 是 C 标准库中和 CPU 架构相关的代码
+  - obj 存放了 C 标准库实现时使用的一些数据结构等代码
+- utils
+  - 存放了用户程序的实现，包括 init 程序
