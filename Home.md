@@ -1,5 +1,9 @@
 Welcome to the os-cpp wiki!
 
+> [!IMPORTANT]
+>
+> 文档目前被移动到 doc 文件夹内，wiki 界面不再维护
+
 计划将写这个操作系统所学到的记录在这里，也算是讲解一下是怎么写的了
 
 - 为什么使用 RISC-V
